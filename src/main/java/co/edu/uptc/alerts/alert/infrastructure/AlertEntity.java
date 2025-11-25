@@ -1,14 +1,21 @@
 package co.edu.uptc.alerts.alert.infrastructure;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "Alert")
 public class AlertEntity {
 
     @Id
-    private String id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private LocalDateTime timestamp;
 
@@ -17,8 +24,7 @@ public class AlertEntity {
     @Column(name = "code")
     private String employeeCode;
 
-    public AlertEntity(String id, LocalDateTime timestamp, String description, String employeeCode) {
-        this.id = id;
+    public AlertEntity(LocalDateTime timestamp, String description, String employeeCode) {
         this.timestamp = timestamp;
         this.description = description;
         this.employeeCode = employeeCode;
@@ -26,11 +32,11 @@ public class AlertEntity {
 
     public AlertEntity() {}
 
-    public String getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(String id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

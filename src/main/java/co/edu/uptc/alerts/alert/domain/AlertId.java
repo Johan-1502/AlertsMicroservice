@@ -1,24 +1,16 @@
 package co.edu.uptc.alerts.alert.domain;
 
-import java.util.UUID;
 import co.edu.uptc.alerts.shared.domain.ValueObject;
 
 public final class AlertId extends ValueObject {
 
-    private final String value;
+    private final Long value;
 
-    public AlertId(String value){
-        if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("AlertId no puede estar vacío");
-        }
+    public AlertId(Long value){
         this.value = value;
     }
 
-    public static AlertId generate(){
-        return new AlertId(UUID.randomUUID().toString());
-    }
-
-    public String getValue(){
+    public Long getValue(){
         return value;
     }
 
